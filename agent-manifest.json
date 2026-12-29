@@ -1,0 +1,77 @@
+{
+  "brand": "RepairQuote Agents",
+  "networks": [
+    {
+      "name": "repair_quote",
+      "front_man": "buyer_agent",
+      "hocon": "./repair_quote.network.json",
+      "description": "Buyer, merchant and arbiter agents negotiate a repair booking; you approve before anything is booked.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "My phone screen is cracked. Budget $120, fixed today, at least 6 months warranty.",
+        "Which repair shops can you negotiate with?",
+        "Book the best valid offer.",
+        "Can you repair my car engine?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "repair_quote",
+    "front_man": "buyer_agent",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d4ed8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "repair_quote",
+        "front_man": "buyer_agent",
+        "aliases": [
+          "repair_quote",
+          "buyer_agent"
+        ],
+        "url": "repair_quote"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_shop_catalog",
+      "run_negotiation",
+      "confirm_booking"
+    ]
+  }
+}

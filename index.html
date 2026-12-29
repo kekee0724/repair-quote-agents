@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RepairQuote Agents — agents negotiate your repair</title>
+<link rel="stylesheet" href="assistant.css"><link rel="stylesheet" href="styles.css">
+<script type="module" src="script.js"></script><script type="module" src="site.js"></script></head>
+<body><header><h1>RepairQuote Agents</h1><p>Agents negotiate your repair. You approve the deal.</p></header>
+<main>
+<section class="panel"><h2>Your limits</h2>
+<label>Problem <input id="issue" value="cracked phone screen"></label>
+<label>Max all-in price $ <input id="max" type="number" value="120"></label>
+<label>Min warranty (months) <input id="warranty" type="number" value="6"></label>
+<button id="start">Start negotiation (no key needed)</button>
+<div class="examples"><button data-example="cracked phone screen" data-max="120">📱 Cracked screen</button>
+<button data-example="leaking pipe, home visit" data-max="180">🔧 Leaking pipe</button>
+<button data-example="laptop battery swelling" data-max="60">💻 Laptop battery</button></div>
+<p class="note">Demo mode runs the full negotiation in your browser with structured demo data — no key, no sign-up. Or bring your own LLM key in the assistant settings below; prices always come from tools, never from the model. Bookings are simulated.</p></section>
+<section><h2>Quotes</h2><div id="quotes" class="grid"></div></section>
+<section class="panel"><h2>Negotiation timeline</h2><div id="timeline"><p>Press Start — three shop agents quote, the arbiter checks hidden fees, the buyer agent pushes back.</p></div>
+<button id="book" disabled>No valid deal yet</button><div id="booking"></div></section>
+<section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+<h2 id="assistant-heading">Ask RepairQuote</h2>
+<p>The buyer agent can run the negotiation and, only with your confirmation, book the best valid offer.</p>
+<p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+<p id="assistant-status" role="status">Connecting the assistant…</p>
+<div id="agent-app"><div data-ns-slot="header"></div><div class="assistant-panels"><div data-ns-slot="chat"></div><div data-ns-slot="agents"></div></div><div data-ns-slot="settings"></div></div>
+</section></main>
+<footer>Open agent network: <a href="agent-manifest.json">agent-manifest.json</a> · <a href="repair_quote.network.json">repair_quote.network.json</a></footer>
+</body></html>

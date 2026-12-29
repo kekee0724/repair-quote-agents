@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "repair_quote",
+      "front_man": "buyer_agent",
+      "aliases": [
+        "repair_quote",
+        "buyer_agent"
+      ],
+      "url": "repair_quote"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
